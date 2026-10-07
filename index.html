@@ -96,8 +96,8 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
 .project:last-child { margin-bottom: 0; }
 .project-a { }
 .project-a .p-top { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; margin-bottom: 14px; }
-.project-a h3, .project-b h3, .project-c h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; margin: 0 0 6px; }
-.project-a .tag, .project-b .tag, .project-c .tag { font-size: 12.5px; color: var(--teal); font-weight: 600; }
+.project-a h3, .project-b h3, .project-c h3, .project-d h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; margin: 0 0 6px; }
+.project-a .tag, .project-b .tag, .project-c .tag, .project-d .tag { font-size: 12.5px; color: var(--teal); font-weight: 600; }
 .project p.desc { color: var(--ink-soft); max-width: 60ch; margin: 10px 0 18px; }
 .stat-row { display: flex; gap: 28px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--line); }
 .stat { min-width: 90px; }
@@ -141,6 +141,35 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   color: var(--ink-soft);
 }
 
+
+/* project D: before/after comparison layout, content-moderation theme */
+.project-d .compare {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 20px 0 8px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.project-d .compare .side { flex: 1 1 210px; }
+.project-d .compare .num {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.project-d .compare .num.down { color: var(--down); }
+.project-d .compare .label { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; max-width: 34ch; }
+.project-d .compare .arrow { font-family: 'Fraunces', serif; font-size: 28px; color: var(--ink-soft); }
+@media (max-width: 620px) {
+  .project-d .compare { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .project-d .compare .side { flex: 0 0 auto; }
+  .project-d .compare .arrow { transform: rotate(90deg); }
+}
+
 /* About */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .about-grid p { color: var(--ink-soft); margin: 0 0 14px; }
@@ -175,7 +204,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
 <section class="hero">
   <div>
     <h1>I find the pattern hiding in the numbers.</h1>
-    <p class="lede">Data analyst based in Peterborough, Ontario — M.Sc. in Big Data Analytics from Trent University, building pipelines and dashboards out of Canadian bank stocks, transit delays, fraud data, and whatever data set asks a good question.</p>
+    <p class="lede">Data analyst based in Peterborough, Ontario — M.Sc. in Big Data Analytics from Trent University, building pipelines and dashboards out of Canadian bank stocks, transit delays, bank fraud, a live social-media stream, and whatever data set asks a good question.</p>
     <div class="links">
       <a href="mailto:patelsetu1309@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/setu-patel-551973209" target="_blank" rel="noopener">LinkedIn</a>
@@ -218,7 +247,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
       <circle cx="240" cy="110" r="3" fill="var(--teal)"/>
       <circle cx="300" cy="90" r="3" fill="var(--teal)"/>
     </svg>
-    <p class="chart-caption">Three data worlds, one habit: look until the trend shows itself.</p>
+    <p class="chart-caption">Two data worlds, one habit: look until the trend shows itself.</p>
   </div>
 </section>
 
@@ -227,8 +256,72 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
 <section class="section" id="work">
   <div class="section-head">
     <h2>Selected work</h2>
-    <span class="count">3 projects</span>
+    <span class="count">4 projects</span>
   </div>
+
+  <div class="project project-d">
+    <span class="tag">Content moderation &middot; Real-time ML</span>
+    <h3>Real-Time Content Moderation Monitor</h3>
+    <p class="desc">A TensorFlow toxicity classifier scoring live Bluesky replies on a dashboard that updates as posts arrive. Then I hand-checked its flags to measure how well a model trained on Wikipedia really works on Bluesky.</p>
+    <div class="compare" role="group" aria-label="Precision on Wikipedia compared with Bluesky">
+      <div class="side">
+        <div class="num">94%</div>
+        <div class="label">precision on held-out Wikipedia comments</div>
+      </div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="side">
+        <div class="num down">27%</div>
+        <div class="label">of flagged Bluesky replies were actually abusive (68% abusive or profane), checked by hand</div>
+      </div>
+    </div>
+    <p class="desc">Measured rather than assumed: a blind review of 100 flagged replies, with confidence intervals. Post text is never stored, and posts deleted on Bluesky are removed from the database.</p>
+    <div class="pipeline">
+      <span>TensorFlow BiLSTM</span>
+      <span>Live WebSocket stream</span>
+      <span>SQLite</span>
+      <span>Dash dashboard</span>
+      <span>Blind hand-audit</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">100</div><div class="label">flagged replies hand-checked</div></div>
+      <div class="stat"><div class="num">~14/s</div><div class="label">replies scored live, on a laptop CPU</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">post texts stored in the monitoring database</div></div>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/Setu1392/bluesky-moderation-monitor" target="_blank" rel="noopener">View code on GitHub</a>
+      <!-- When you have a screen recording, add: <a href="YOUR_VIDEO_LINK" target="_blank" rel="noopener">Watch the demo</a> -->
+    </div>
+  </div>
+
+  <hr class="rule" style="margin: 44px 0;">
+
+  <div class="project project-c">
+    <span class="tag">Trust &amp; safety</span>
+    <h3>Bank Account Fraud Detection &amp; Fairness Audit</h3>
+    <p class="desc">A fraud-detection pipeline on 2 million bank account applications, built to test one specific question: does removing a protected attribute from a model actually fix its bias, or just hide it?</p>
+    <blockquote class="finding">
+      Removing age reduced the fairness gap in every model tested — but never closed it. A single proxy feature, ranked in the bottom third of 54 by importance, was still enough to keep a ~3–4x disparity alive.
+      <cite>Central finding, confirmed via chi-square test and a full fairness audit across two dataset variants</cite>
+    </blockquote>
+    <div class="pipeline">
+      <span>Ingestion</span>
+      <span>EDA</span>
+      <span>Feature engineering</span>
+      <span>Fairness-aware modeling</span>
+      <span>Tableau export</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">2M</div><div class="label">applications analyzed</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">models compared</div></div>
+      <div class="stat"><div class="num">~3–4x</div><div class="label">residual disparity</div></div>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/Setu1392/baf-fraud-fairness-audit" target="_blank" rel="noopener">View code on GitHub</a>
+      <a href="https://public.tableau.com/app/profile/setu.patel6985/viz/FairFraudDetectionABiasAuditforTrustSafety/DoesFairness-Through-UnawarenessWorkAFraudDetectionCaseStudy" target="_blank" rel="noopener">Open live dashboard</a>
+    </div>
+  </div>
+
+  <hr class="rule" style="margin: 44px 0;">
 
   <div class="project project-a">
     <div class="p-top">
@@ -274,34 +367,6 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
     </div>
   </div>
 
-  <hr class="rule" style="margin: 44px 0;">
-
-  <div class="project project-c">
-    <span class="tag">Trust &amp; safety</span>
-    <h3>Bank Account Fraud Detection &amp; Fairness Audit</h3>
-    <p class="desc">A fraud-detection pipeline on 2 million bank account applications, built to test one specific question: does removing a protected attribute from a model actually fix its bias, or just hide it?</p>
-    <blockquote class="finding">
-      Removing age reduced the fairness gap in every model tested — but never closed it. A single proxy feature, ranked in the bottom third of 54 by importance, was still enough to keep a ~3–4x disparity alive.
-      <cite>Central finding, confirmed via chi-square test and a full fairness audit across two dataset variants</cite>
-    </blockquote>
-    <div class="pipeline">
-      <span>Ingestion</span>
-      <span>EDA</span>
-      <span>Feature engineering</span>
-      <span>Fairness-aware modeling</span>
-      <span>Tableau export</span>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><div class="num">2M</div><div class="label">applications analyzed</div></div>
-      <div class="stat"><div class="num">4</div><div class="label">models compared</div></div>
-      <div class="stat"><div class="num">~3–4x</div><div class="label">residual disparity</div></div>
-    </div>
-    <div class="project-links">
-      <a href="https://github.com/Setu1392/baf-fraud-fairness-audit" target="_blank" rel="noopener">View code on GitHub</a>
-      <a href="https://public.tableau.com/app/profile/setu.patel6985/viz/FairFraudDetectionABiasAuditforTrustSafety/DoesFairness-Through-UnawarenessWorkAFraudDetectionCaseStudy" target="_blank" rel="noopener">Open live dashboard</a>
-    </div>
-  </div>
-
 </section>
 
 <hr class="rule">
@@ -322,6 +387,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
         <span>SQL</span>
         <span>Pandas</span>
         <span>Scikit-learn</span>
+        <span>TensorFlow</span>
         <span>Tableau</span>
       </div>
     </div>
