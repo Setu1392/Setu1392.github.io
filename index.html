@@ -170,6 +170,15 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   .project-d .compare .arrow { transform: rotate(90deg); }
 }
 
+/* project E: numbered-recommendations layout, retail/customer theme */
+.project-e h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; margin: 0 0 6px; }
+.project-e .tag { font-size: 12.5px; color: var(--teal); font-weight: 600; }
+.project-e ol.recs { list-style: none; counter-reset: rec; margin: 18px 0 8px; padding: 0; display: grid; gap: 14px; }
+.project-e ol.recs li { counter-increment: rec; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.project-e ol.recs li::before { content: counter(rec); font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--amber); line-height: 1.2; }
+.project-e ol.recs strong { display: block; font-weight: 600; color: var(--ink); }
+.project-e ol.recs span { font-size: 14px; color: var(--ink-soft); }
+
 /* About */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .about-grid p { color: var(--ink-soft); margin: 0 0 14px; }
@@ -204,7 +213,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
 <section class="hero">
   <div>
     <h1>I find the pattern hiding in the numbers.</h1>
-    <p class="lede">Data analyst based in Peterborough, Ontario — M.Sc. in Big Data Analytics from Trent University, building pipelines and dashboards out of Canadian bank stocks, transit delays, bank fraud, a live social-media stream, and whatever data set asks a good question.</p>
+    <p class="lede">Data analyst based in Kitchener, Ontario — M.Sc. in Big Data Analytics from Trent University, building pipelines and dashboards out of Canadian bank stocks, transit delays, bank fraud, a live social-media stream, an online retailer's customers, and whatever data set asks a good question.</p>
     <div class="links">
       <a href="mailto:patelsetu1309@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/setu-patel-551973209" target="_blank" rel="noopener">LinkedIn</a>
@@ -256,8 +265,36 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
 <section class="section" id="work">
   <div class="section-head">
     <h2>Selected work</h2>
-    <span class="count">4 projects</span>
+    <span class="count">5 projects</span>
   </div>
+
+  <div class="project project-e">
+    <span class="tag">Retail &middot; Customer analytics</span>
+    <h3>Customer &amp; Sales Analytics for a UK Online Retailer</h3>
+    <p class="desc">Two years of transactions (1.07M rows) cleaned in SQLite, analysed in SQL and turned into a four-page Power BI report: RFM customer segments, monthly cohort retention, and product and country drill-downs. It ends with three recommendations written for a retail manager.</p>
+    <ol class="recs" aria-label="Recommendations">
+      <li><div><strong>Protect the top 10% of accounts</strong><span>584 customers bring in 63% of net revenue; the 803 "Champions" alone bring in 52%.</span></div></li>
+      <li><div><strong>Win back 712 lapsed regulars before Q4</strong><span>They spent £1.37M in the past, and September to November is 37% of the year's revenue.</span></div></li>
+      <li><div><strong>Turn first orders into second orders</strong><span>Only 41% of new customers reorder within 90 days.</span></div></li>
+    </ol>
+    <div class="pipeline">
+      <span>SQLite ingest</span>
+      <span>Audited cleaning</span>
+      <span>SQL: RFM &amp; cohorts</span>
+      <span>Independent pandas check</span>
+      <span>Power BI &amp; DAX</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">1.07M</div><div class="label">transactions cleaned, each row traced to an outcome</div></div>
+      <div class="stat"><div class="num">21/21</div><div class="label">headline numbers reproduced by a second pipeline</div></div>
+      <div class="stat"><div class="num">5,852</div><div class="label">customers segmented by RFM</div></div>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/Setu1392/customer-sales-analytics" target="_blank" rel="noopener">View code on GitHub</a>
+    </div>
+  </div>
+
+  <hr class="rule" style="margin: 44px 0;">
 
   <div class="project project-d">
     <span class="tag">Content moderation &middot; Real-time ML</span>
@@ -377,7 +414,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
   </div>
   <div class="about-grid">
     <div>
-      <p>I'm a data analyst working toward my first role in the field, currently based in Peterborough, Ontario. I hold an M.Sc. in Big Data Analytics from Trent University and completed NPower Canada's Junior Data Analyst Program, adding to a background that started in web development.</p>
+      <p>I'm a data analyst working toward my first role in the field, currently based in Kitchener, Ontario. I hold an M.Sc. in Big Data Analytics from Trent University and completed NPower Canada's Junior Data Analyst Program, adding to a background that started in web development.</p>
       <p>Day to day, I manage sessions at Delta Bingo &amp; Gaming — work that's taught me to read operations in real time, which carries over neatly into reading data for the story underneath it.</p>
     </div>
     <div>
@@ -389,6 +426,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
         <span>Scikit-learn</span>
         <span>TensorFlow</span>
         <span>Tableau</span>
+        <span>Power BI</span>
       </div>
     </div>
   </div>
@@ -404,7 +442,7 @@ footer p { color: var(--ink-soft); max-width: 50ch; margin: 0 0 22px; }
     <a href="https://www.linkedin.com/in/setu-patel-551973209" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/Setu1392" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <div class="foot-note">Setu Patel · Peterborough, Ontario</div>
+  <div class="foot-note">Setu Patel · Kitchener, Ontario</div>
 </footer>
 
 </div>
